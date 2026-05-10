@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday! 🎉</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Orbitron (display) + Quicksand (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ========== CSS VARIABLES & BASE ========== */
+    :root {
+      --neon-pink:   #ff2d78;
+      --neon-cyan:   #00f5ff;
+      --neon-purple: #bf5af2;
+      --neon-yellow: #ffe600;
+      --bg-dark:     #07040f;
+      --bg-card:     #110d1e;
+      --text-main:   #f0e6ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ---- Scrollbar ---- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--neon-purple); border-radius: 3px; }
+
+    /* ========== SCANLINE OVERLAY ========== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.07) 2px,
+        rgba(0,0,0,0.07) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ========== GRID BACKGROUND ========== */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(191,90,242,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(191,90,242,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* ========== TYPOGRAPHY ========== */
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* ========== NEON TEXT ========== */
+    .neon-pink  { color: var(--neon-pink);   text-shadow: 0 0 8px var(--neon-pink),  0 0 20px var(--neon-pink); }
+    .neon-cyan  { color: var(--neon-cyan);   text-shadow: 0 0 8px var(--neon-cyan),  0 0 20px var(--neon-cyan); }
+    .neon-purple{ color: var(--neon-purple); text-shadow: 0 0 8px var(--neon-purple),0 0 20px var(--neon-purple); }
+
+    /* ========== SECTION TRANSITIONS (Intersection Observer) ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== HERO SECTION ========== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3.8rem);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+      line-height: 1.2;
+    }
+
+    @keyframes titleGlow {
+      from { filter: drop-shadow(0 0 8px rgba(255,45,120,0.6)); }
+      to   { filter: drop-shadow(0 0 20px rgba(0,245,255,0.8)); }
+    }
+
+    /* ---- Photo cards ---- */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 860px;
+      width: 100%;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .photo-grid { grid-template-columns: 1fr; max-width: 320px; }
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      animation: floatCard 6s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .photo-card:nth-child(2) { animation-delay: -2s; }
+    .photo-card:nth-child(3) { animation-delay: -4s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50%       { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    .photo-card:hover { transform: scale(1.05) rotate(0deg) !important; }
+
+    /* Holographic border */
+    .photo-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 16px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      background-size: 300% 300%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      animation: holoBorder 4s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes holoBorder {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .photo-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.1) contrast(1.05);
+      transition: filter 0.3s ease;
+    }
+    .photo-card:hover img { filter: saturate(1.3) brightness(1.1); }
+
+    /* Glow overlay on hover */
+    .photo-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,45,120,0.15), rgba(0,245,255,0.15));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+    .photo-card:hover::after { opacity: 1; }
+
+    /* ========== COMPLIMENTS SECTION ========== */
+    #compliments {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    #compliments-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .compliment-card {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-card);
+      border: 2px solid rgba(191,90,242,0.4);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      opacity: 0;
+      transform: scale(0) rotateY(-180deg);
+      box-shadow: 0 8px 32px rgba(191,90,242,0.1);
+    }
+
+    .compliment-card.show {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+    }
+
+    .compliment-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,45,120,0.1), rgba(0,245,255,0.1));
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 16px;
+    }
+
+    .compliment-card:hover {
+      border-color: rgba(255,45,120,0.7);
+      box-shadow: 0 0 32px rgba(255,45,120,0.4), inset 0 0 16px rgba(255,45,120,0.1);
+      transform: scale(1.05) translateY(-8px);
+    }
+
+    .compliment-card:hover::before {
+      opacity: 1;
+    }
+
+    .compliment-tag {
+      font-size: 0.6rem;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      color: var(--neon-cyan);
+      opacity: 0.6;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      z-index: 2;
+      position: relative;
+    }
+
+    .compliment-text {
+      font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* ========== AI PREDICTOR SECTION ========== */
+    #predictor {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ---- Predict button ---- */
+    #predict-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 20px 48px;
+      border: 2px solid var(--neon-pink);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--neon-pink);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s, box-shadow 0.3s, transform 0.15s;
+      box-shadow: 0 0 20px rgba(255,45,120,0.4), inset 0 0 20px rgba(255,45,120,0.05);
+    }
+    #predict-btn:hover {
+      color: #fff;
+      box-shadow: 0 0 40px rgba(255,45,120,0.8), inset 0 0 40px rgba(255,45,120,0.2);
+      transform: scale(1.04);
+    }
+    #predict-btn:active { transform: scale(0.97); }
+    #predict-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+    #predict-btn:hover::before { opacity: 0.15; }
+
+    /* ---- Processing animation ---- */
+    #processing {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .neural-net {
+      width: min(320px, 80vw);
+      height: min(200px, 50vw);
+    }
+
+    .processing-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      color: var(--neon-cyan);
+      animation: blink 0.8s steps(2) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
+    /* ---- Predictions burst area ---- */
+    #predictions-area {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      overflow: hidden;
+    }
+
+    .prediction-bubble {
+      position: absolute;
+      background: var(--bg-card);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: clamp(0.7rem, 2vw, 0.9rem);
+      font-weight: 700;
+      white-space: nowrap;
+      animation: burstOut 5s ease-out forwards;
+      pointer-events: none;
+      z-index: 10;
+      max-width: 80vw;
+      text-align: center;
+    }
+
+    @keyframes burstOut {
+      0%   { opacity: 0; transform: scale(0.2) translate(0,0); }
+      15%  { opacity: 1; transform: scale(1.1); }
+      85%  { opacity: 1; }
+      100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    /* ---- Stop button ---- */
+    #stop-btn {
+      display: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      padding: 14px 32px;
+      border: 2px solid var(--neon-cyan);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--neon-cyan);
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 16px rgba(0,245,255,0.3);
+      margin-top: 20px;
+      z-index: 20;
+      position: relative;
+    }
+    #stop-btn:hover {
+      background: rgba(0,245,255,0.1);
+      box-shadow: 0 0 32px rgba(0,245,255,0.6);
+    }
+
+    /* ---- Canvas for particles ---- */
+    #particle-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+
+    /* ========== FOOTER ========== */
+    #footer {
+      padding: 80px 20px 60px;
+      text-align: center;
+    }
+
+    .final-message {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .heart-pulse {
+      display: inline-block;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%     { transform: scale(1.25); }
+      28%     { transform: scale(1); }
+      42%     { transform: scale(1.15); }
+      56%     { transform: scale(1); }
+    }
+
+    /* ========== FLOATING HEARTS BACKGROUND ========== */
+    .floating-heart {
+      position: fixed;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 0;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ========== SECTION HEADING ========== */
+    .section-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2.5rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: rgba(240,230,255,0.5);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ========== GLITCH EFFECT on title ========== */
+    .glitch {
+      position: relative;
+    }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glitch::before {
+      animation: glitch1 4s infinite linear alternate-reverse;
+      clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+    }
+    .glitch::after {
+      animation: glitch2 3.5s infinite linear alternate-reverse;
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    }
+    @keyframes glitch1 {
+      0%,94%   { transform: none; opacity: 1; }
+      95%  { transform: translate(-2px, 1px) skewX(-1deg); opacity: 0.8; }
+      97%  { transform: translate(2px, -1px) skewX(1deg); opacity: 0.8; }
+      100% { transform: none; opacity: 1; }
+    }
+    @keyframes glitch2 {
+      0%,96%   { transform: none; opacity: 1; }
+      97%  { transform: translate(2px, 2px); opacity: 0.7; }
+      99%  { transform: translate(-2px, -1px); opacity: 0.7; }
+      100% { transform: none; opacity: 1; }
+    }
+
+    /* ========== STARS BACKGROUND ========== */
+    .star {
+      position: fixed;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: twinkle linear infinite;
+      z-index: 0;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.1; transform: scale(1); }
+      50%      { opacity: 0.9; transform: scale(1.5); }
+    }
+
+    /* Progress bar at very top */
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      z-index: 9998;
+      width: 0%;
+      transition: width 0.1s;
+      box-shadow: 0 0 8px var(--neon-pink);
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- Progress bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Particle canvas (used during prediction mode) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- =====================================================
+       SECTION 1 — HERO
+  ====================================================== -->
+  <section id="hero">
+    <div style="position:relative; z-index:2; width:100%; display:flex; flex-direction:column; align-items:center;">
+
+      <!-- Eyebrow label -->
+      <p class="font-orbitron text-xs tracking-widest mb-4 neon-cyan" style="opacity:0.7;">
+        &lt; BIRTHDAY_PROTOCOL_INITIATED /&gt;
+      </p>
+
+      <!-- Main title -->
+      <h1
+        class="hero-title glitch"
+        data-text="Happy 21st Birthday, Aashna! 🎉"
+      >
+        Happy 21st Birthday, Aashna! 🎉
+      </h1>
+
+      <p class="mt-4 text-sm font-orbitron tracking-widest" style="color:rgba(240,230,255,0.4);">
+        LOADING: BEST HUMAN EVER...
+      </p>
+
+      <!-- ── PHOTO GRID ──────────────────────────────────────
+           Replace the src="" values with your actual photo URLs.
+           Recommended aspect ratio: portrait (3:4).
+           You can use local file paths, Google Drive direct links,
+           Imgur links, or any publicly accessible image URL.
+      ─────────────────────────────────────────────────────── -->
+      <div class="photo-grid mt-10">
+
+        <!-- PHOTO 1: Replace src with your first photo URL -->
+        <div class="photo-card">
+          <img
+            src="https://placehold.co/400x533/110d1e/bf5af2?text=Photo+1+📸"
+            alt="Us together - photo 1"
+          />
+        </div>
+
+        <!-- PHOTO 2: Replace src with your second photo URL -->
+        <div class="photo-card" style="margin-top: 30px;">
+          <img
+            src="https://placehold.co/400x533/110d1e/ff2d78?text=Photo+2+💖"
+            alt="Us together - photo 2"
+          />
+        </div>
+
+        <!-- PHOTO 3: Replace src with your third photo URL -->
+        <div class="photo-card">
+          <img
+            src="https://placehold.co/400x533/110d1e/00f5ff?text=Photo+3+✨"
+            alt="Us together - photo 3"
+          />
+        </div>
+
+      </div>
+      <!-- END PHOTO GRID -->
+
+      <p class="mt-8 text-base font-semibold" style="color:rgba(240,230,255,0.6); letter-spacing:1px;">
+        My favorite human in the universe ❤️
+      </p>
+
+      <!-- Scroll hint -->
+      <div class="mt-12 flex flex-col items-center gap-1" style="opacity:0.4; animation: floatCard 2s ease-in-out infinite;">
+        <span class="font-orbitron text-xs tracking-widest">SCROLL</span>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 2v14M4 10l6 6 6-6"/>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SECTION 2 — COMPLIMENTS
+  ====================================================== -->
+  <section id="compliments" class="reveal">
+
+    <p class="section-sub">RUNTIME ANALYSIS</p>
+    <h2 class="section-heading neon-purple">Why You're Absolutely Awesome</h2>
+    <p class="section-sub" style="margin-top:-36px; margin-bottom:40px;">
+      // Peer-reviewed. Statistically significant. p &lt; 0.0001
+    </p>
+
+    <div id="compliments-list">
+      <!-- Compliment cards are injected by JS below -->
+    </div>
+
+  </section>
+
+  <!-- =====================================================
+       SECTION 3 — AI PREDICTOR
+  ====================================================== -->
+  <section id="predictor" class="reveal">
+
+    <!-- Initial state: just the button -->
+    <div id="predictor-intro" class="flex flex-col items-center gap-6 text-center">
+      <p class="section-sub" style="margin-bottom:0;">MODEL: GIRLFRIEND_AWESOMENESS_v21.0</p>
+      <h2 class="section-heading neon-pink" style="margin-bottom:0;">
+        Ready to run inference?
+      </h2>
+      <p style="color:rgba(240,230,255,0.45); font-size:0.85rem; max-width:400px; line-height:1.7;">
+        Our state-of-the-art transformer model has been trained exclusively on
+        <em>you</em>. Results may include extreme levels of awesomeness.
+      </p>
+      <button id="predict-btn">⚡ Predict Your Awesomeness</button>
+    </div>
+
+    <!-- Processing animation (hidden initially) -->
+    <div id="processing">
+      <svg class="neural-net" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" id="neural-svg" style="opacity: 0.8;"></svg>
+      <p class="processing-text">RUNNING INFERENCE...</p>
+      <p class="font-orbitron text-xs" style="color:rgba(0,245,255,0.5); letter-spacing:2px;" id="processing-sub">
+        INITIALIZING NEURAL LAYERS
+      </p>
+    </div>
+
+    <!-- Predictions burst area (hidden initially) -->
+    <div id="predictions-area"></div>
+
+    <!-- Stop button (hidden initially) -->
+    <button id="stop-btn">■ STOP THE AWESOMENESS</button>
+
+  </section>
+
+  <!-- =====================================================
+       FOOTER — Final message
+  ====================================================== -->
+  <footer id="footer" class="reveal" style="position:relative; z-index:2;">
+    <div style="width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--neon-pink),transparent); margin:0 auto 40px;"></div>
+
+    <p class="font-orbitron text-xs tracking-widest mb-6 neon-cyan" style="opacity:0.5;">
+      EOF // END_OF_BIRTHDAY_FILE
+    </p>
+
+    <p class="final-message">
+      I love you more than all the training data in the world.<br/>
+      <span class="neon-pink">Every epoch</span> with you makes me better.<br/>
+      <span class="neon-cyan">Every gradient</span> points toward you.<br/><br/>
+      <span class="heart-pulse">❤️</span><br/><br/>
+      <span style="font-size:0.8em; opacity:0.6;">— Ashim</span>
+    </p>
+
+    <div class="mt-12 font-orbitron text-xs" style="opacity:0.2; letter-spacing:3px;">
+      COMPILED WITH LOVE · NO BUGS FOUND · UPTIME: ∞
+    </div>
+  </footer>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+  <script>
+  (() => {
+
+    /* ─────────────────────────────────────────────────────
+       1. STARS BACKGROUND
+    ───────────────────────────────────────────────────── */
+    const STAR_COUNT = 80;
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.cssText = `
+        left:${Math.random()*100}vw;
+        top:${Math.random()*100}vh;
+        animation-duration:${2 + Math.random()*4}s;
+        animation-delay:${Math.random()*4}s;
+        opacity:${Math.random()*0.6 + 0.1};
+      `;
+      document.body.appendChild(s);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       2. FLOATING HEARTS
+    ───────────────────────────────────────────────────── */
+    const HEARTS = ['❤️','💜','💙','🩷','✨','💖','💗'];
+    function spawnHeart() {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+      h.style.cssText = `
+        left:${Math.random()*100}vw;
+        bottom:-60px;
+        font-size:${0.8 + Math.random()*1.4}rem;
+        animation-duration:${8 + Math.random()*10}s;
+        animation-delay:${Math.random()*5}s;
+      `;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 20000);
+    }
+    setInterval(spawnHeart, 1800);
+
+    /* ─────────────────────────────────────────────────────
+       3. SCROLL PROGRESS BAR
+    ───────────────────────────────────────────────────── */
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    /* ─────────────────────────────────────────────────────
+       4. INTERSECTION OBSERVER — reveal sections
+    ───────────────────────────────────────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+          // Trigger compliment stagger when compliments section is revealed
+          if (e.target.id === 'compliments') staggerCompliments();
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ─────────────────────────────────────────────────────
+       5. COMPLIMENTS
+       ✏️  Feel free to edit any of these!
+    ───────────────────────────────────────────────────── */
+    const compliments = [
+      {
+        tag: 'EMOTION_ENGINE.PY',
+        text: 'Your smile breaks my neural network 💥'
+      },
+      {
+        tag: 'HYPERPARAMETER_LOG',
+        text: 'Even better than perfectly tuned hyperparameters ✨'
+      },
+      {
+        tag: 'DEBUG_REPORT.TXT',
+        text: 'My favorite bug I never ever want to fix 🐛💜'
+      },
+      {
+        tag: 'LOSS_FUNCTION.CPP',
+        text: 'You minimise my sadness better than any gradient descent 📉❤️'
+      },
+      {
+        tag: 'MODEL_CARD.MD',
+        text: 'Trained on kindness, beauty & genius — 100% open-source heart 🤖💖'
+      },
+      {
+        tag: 'BENCHMARK_RESULTS',
+        text: 'Scores off the charts on every single evaluation metric 📊'
+      },
+      {
+        tag: 'KERNEL_PANIC.LOG',
+        text: 'You\'re the only exception to my zero-crash policy 💻🌸'
+      },
+      {
+        tag: 'README.MD',
+        text: 'The world is simply a better place because you exist in it 🌍✨'
+      },
+    ];
+
+    const list = document.getElementById('compliments-list');
+    let complimentsTriggered = false;
+
+    compliments.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'compliment-card';
+      card.innerHTML = `
+        <div class="compliment-tag">// ${c.tag}</div>
+        <div class="compliment-text">${c.text}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    function staggerCompliments() {
+      if (complimentsTriggered) return;
+      complimentsTriggered = true;
+      const cards = list.querySelectorAll('.compliment-card');
+      cards.forEach((card, i) => {
+        setTimeout(() => card.classList.add('show'), i * 280);
+      });
+    }
+
+    /* ─────────────────────────────────────────────────────
+       6. NEURAL NET SVG (processing animation)
+    ───────────────────────────────────────────────────── */
+    function buildNeuralNet() {
+      const svg = document.getElementById('neural-svg');
+      const W = 320, H = 200;
+      const layers = [[40,80,120,160], [60,100,140], [80,100,120], [90,110]];
+      const xs = [30, 110, 210, 290];
+      const colors = ['#ff2d78','#bf5af2','#00f5ff','#ffe600'];
+
+      let html = '';
+      // Draw connections
+      for (let l = 0; l < layers.length - 1; l++) {
+        for (const y1 of layers[l]) {
+          for (const y2 of layers[l+1]) {
+            const delay = (Math.random()*2).toFixed(2);
+            html += `<line x1="${xs[l]}" y1="${y1}" x2="${xs[l+1]}" y2="${y2}"
+              stroke="${colors[l]}" stroke-width="0.8" stroke-opacity="0.3"
+              style="animation: blink ${0.5+Math.random()*1.5}s ${delay}s infinite alternate"/>`;
+          }
+        }
+      }
+      // Draw nodes
+      for (let l = 0; l < layers.length; l++) {
+        for (const y of layers[l]) {
+          const delay = (Math.random()*2).toFixed(2);
+          html += `<circle cx="${xs[l]}" cy="${y}" r="6"
+            fill="${colors[l]}" fill-opacity="0.8"
+            style="animation: blink ${0.4+Math.random()*1}s ${delay}s infinite alternate"/>`;
+        }
+      }
+      svg.innerHTML = html;
+    }
+    buildNeuralNet();
+
+    /* ─────────────────────────────────────────────────────
+       7. PREDICTIONS LIST
+       ✏️  Add / remove / edit these freely!
+    ───────────────────────────────────────────────────── */
+    const predictions = [
+      { text: '99.999% chance you will conquer the world 🌍', color: '#ff2d78' },
+      { text: 'Your cuteness just caused a GPU overload 🔥', color: '#bf5af2' },
+      { text: 'ERROR: Heart.exe has stopped working because of you ❤️', color: '#00f5ff' },
+      { text: 'Classified: smartest person in every room 🧠', color: '#ffe600' },
+      { text: 'Model confidence: 100% certified amazing human ✅', color: '#ff2d78' },
+      { text: 'Stack overflow detected — too much talent in one person 💻', color: '#00f5ff' },
+      { text: 'Your vibes pass every unit test with flying colors 🎉', color: '#bf5af2' },
+      { text: 'Infinite loop of being absolutely gorgeous detected 💖', color: '#ff2d78' },
+      { text: 'Benchmarks show: laughing with you = maximum happiness 😂', color: '#ffe600' },
+      { text: 'NaN exception: your beauty is literally undefined (too high) 📈', color: '#00f5ff' },
+      { text: 'Runtime: 21 years. Bugs found: zero. 🚀', color: '#bf5af2' },
+      { text: 'Warning: dangerously high levels of brilliance detected ⚡', color: '#ff2d78' },
+      { text: 'Your kindness exceeds max int — overflow in the best way 💜', color: '#00f5ff' },
+      { text: 'Prediction: best decision I ever made was choosing you 💫', color: '#ffe600' },
+      { text: 'Computing... you are simply irreplaceable 🤍', color: '#bf5af2' },
+      { text: 'Access granted: to the most wonderful person alive 🔓', color: '#ff2d78' },
+      { text: 'Your smile has O(1) complexity — works instantly every time 😊', color: '#00f5ff' },
+      { text: '404: a reason to stop loving you — not found ❤️', color: '#ff2d78' },
+    ];
+
+    /* ─────────────────────────────────────────────────────
+       8. PARTICLE CANVAS
+    ───────────────────────────────────────────────────── */
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animFrameId = null;
+    let running = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function createParticleBurst(x, y, color) {
+      for (let i = 0; i < 18; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1 + Math.random() * 5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          alpha: 1,
+          size: 2 + Math.random() * 4,
+          color,
+          shape: Math.random() > 0.5 ? 'circle' : 'heart',
+        });
+      }
+    }
+
+    function drawHeart(ctx, x, y, size) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size/10, size/10);
+      ctx.beginPath();
+      ctx.moveTo(0, -3);
+      ctx.bezierCurveTo(5, -8, 10, -3, 0, 4);
+      ctx.bezierCurveTo(-10, -3, -5, -8, 0, -3);
+      ctx.closePath();
+      ctx.restore();
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        if (p.shape === 'heart') {
+          drawHeart(ctx, p.x, p.y, p.size);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08; // gravity
+        p.alpha -= 0.018;
+      }
+      ctx.globalAlpha = 1;
+      if (running) animFrameId = requestAnimationFrame(animateParticles);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       9. PREDICTION BUBBLES
+    ───────────────────────────────────────────────────── */
+    let predInterval = null;
+    const area = document.getElementById('predictions-area');
+
+    function spawnPrediction() {
+      const pred = predictions[Math.floor(Math.random() * predictions.length)];
+      const bubble = document.createElement('div');
+      bubble.className = 'prediction-bubble';
+      bubble.textContent = pred.text;
+      bubble.style.cssText = `
+        color: ${pred.color};
+        border: 1.5px solid ${pred.color}44;
+        box-shadow: 0 0 16px ${pred.color}55, inset 0 0 8px ${pred.color}11;
+        left: ${5 + Math.random()*85}%;
+        top: ${5 + Math.random()*80}%;
+        transform: translate(-50%, -50%);
+        font-size: ${0.7 + Math.random()*0.5}rem;
+        animation-duration: ${3.5 + Math.random()*2.5}s;
+      `;
+      area.appendChild(bubble);
+
+      // Particle burst at bubble center
+      const rect = area.getBoundingClientRect();
+      const bLeft = parseFloat(bubble.style.left)/100 * area.offsetWidth + rect.left;
+      const bTop  = parseFloat(bubble.style.top)/100  * area.offsetHeight + rect.top;
+      createParticleBurst(bLeft, bTop, pred.color);
+
+      bubble.addEventListener('animationend', () => bubble.remove());
+    }
+
+    /* ─────────────────────────────────────────────────────
+       10. PREDICTOR BUTTON FLOW
+    ───────────────────────────────────────────────────── */
+    const predictBtn  = document.getElementById('predict-btn');
+    const processingEl = document.getElementById('processing');
+    const predictorIntro = document.getElementById('predictor-intro');
+    const stopBtn = document.getElementById('stop-btn');
+    const processingSubEl = document.getElementById('processing-sub');
+
+    const processingMessages = [
+      'INITIALIZING NEURAL LAYERS',
+      'LOADING GIRLFRIEND_MODEL_v21.0',
+      'COMPUTING AWESOMENESS TENSORS',
+      'RUNNING FORWARD PASS...',
+      'APPLYING SOFTMAX TO YOUR CUTENESS',
+      'GRADIENT DESCENT INTO LOVE',
+      'FINALIZING PREDICTIONS...',
+    ];
+
+    predictBtn.addEventListener('click', () => {
+      // Hide intro with a flip effect
+      predictorIntro.style.transition = 'all 0.5s ease';
+      predictorIntro.style.transform = 'scale(0.8) rotateY(90deg)';
+      predictorIntro.style.opacity = '0';
+
+      setTimeout(() => {
+        predictorIntro.style.display = 'none';
+        processingEl.style.display = 'flex';
+
+        // Cycle through processing messages
+        let msgIdx = 0;
+        const msgInterval = setInterval(() => {
+          processingSubEl.textContent = processingMessages[msgIdx % processingMessages.length];
+          msgIdx++;
+        }, 600);
+
+        // After 4s, switch to predictions
+        setTimeout(() => {
+          clearInterval(msgInterval);
+          processingEl.style.display = 'none';
+          area.style.display = 'block';
+          stopBtn.style.display = 'inline-block';
+          canvas.style.display = 'block';
+          running = true;
+          animateParticles();
+
+          // Burst predictions every 900ms
+          spawnPrediction();
+          predInterval = setInterval(spawnPrediction, 900);
+        }, 4000);
+
+      }, 600);
+    });
+
+    stopBtn.addEventListener('click', () => {
+      running = false;
+      clearInterval(predInterval);
+      cancelAnimationFrame(animFrameId);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      area.style.display = 'none';
+      canvas.style.display = 'none';
+      stopBtn.style.display = 'none';
+
+      // Show a "done" message
+      predictorIntro.style.display = 'flex';
+      predictorIntro.style.opacity = '1';
+      predictorIntro.style.transform = 'none';
+      predictorIntro.innerHTML = `
+        <p class="font-orbitron text-xs tracking-widest mb-4 neon-cyan" style="opacity:0.7;">MODEL OUTPUT</p>
+        <h2 class="section-heading neon-pink" style="font-size:clamp(1.2rem,4vw,2rem);">
+          Conclusion: You're Everything 💜
+        </h2>
+        <p style="color:rgba(240,230,255,0.5); font-size:0.85rem; max-width:380px; text-align:center; line-height:1.8;">
+          The model has spoken. Results are reproducible, peer-reviewed,<br/>
+          and statistically undeniable. Happy birthday. 🎉
+        </p>
+      `;
+    });
+
+    /* ─────────────────────────────────────────────────────
+       11. PARALLAX ON HERO PHOTOS (mouse move)
+    ───────────────────────────────────────────────────── */
+    const photoCards = document.querySelectorAll('.photo-card');
+    document.getElementById('hero').addEventListener('mousemove', (e) => {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;
+      const dy = (e.clientY - cy) / cy;
+      photoCards.forEach((card, i) => {
+        const depth = (i + 1) * 4;
+        card.style.transform = `translate(${dx * depth}px, ${dy * depth}px)`;
+      });
+    });
+    document.getElementById('hero').addEventListener('mouseleave', () => {
+      photoCards.forEach(card => { card.style.transform = ''; });
+    });
+
+  })();
+  </script>
+
+</body>
+</html>
